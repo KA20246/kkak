@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telefon Kamerası Görüntüleme</title>
+<style>
+  body { margin:0; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#111; color:white; font-family:sans-serif; height:100vh; }
+  video { border:2px solid lime; max-width:100%; max-height:80%; }
+  input { padding:10px; font-size:16px; margin-top:20px; width:300px; }
+</style>
+</head>
+<body>
+
+<h1>Telefon Kamerasını Görüntüle</h1>
+<input id="ipInput" placeholder="Örn: http://192.168.1.10:8080/video" />
+<video id="video" autoplay controls></video>
+
+<script>
+const video=document.getElementById('video');
+const ipInput=document.getElementById('ipInput');
+
+ipInput.addEventListener('change', ()=>{
+  let url=ipInput.value;
+  // IP Webcam MJPEG veya HLS akışını src olarak ver
+  video.src=url;
+});
+</script>
+
+</body>
+</html>
